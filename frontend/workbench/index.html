@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>知影 · 视频对话工作台</title>
+<link rel="icon" type="image/svg+xml" href="/assets/workbench/assets/videolens.svg">
 <script>
 /* 首屏同步读取主题，避免深色模式刷新闪白。 */
 try{const m=localStorage.getItem('videolens.theme')||'system';const t=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}
 </script>
-<link rel="stylesheet" href="/assets/workbench/style.css?v=markdown-copy-1">
+<link rel="stylesheet" href="/assets/workbench/style.css?v=videolens-logo-1">
 <link rel="stylesheet" href="/assets/shared/markdown.css?v=local-links-v1">
 </head>
 <body>
 <div class="wrap">
   <div class="nav">
-    <div class="brand"><img class="zhiying-avatar brand-avatar" src="/assets/workbench/assets/zhiying-avatar.jpg" width="40" height="40" alt=""><div>知影 <span class="brand-en">VideoLens</span><small>让视频成为可对话的知识</small></div></div>
+    <div class="brand"><img class="zhiying-avatar brand-avatar" src="/assets/workbench/assets/videolens.svg" width="40" height="40" alt=""><div>知影 <span class="brand-en">VideoLens</span><small>让视频成为可对话的知识</small></div></div>
     <div class="spacer"></div>
     <fluent-button type="button" appearance="subtle" class="btn ghost" id="draftNew">新对话</fluent-button>
     <fluent-button type="button" appearance="subtle" class="btn ghost" id="historyToggle" aria-label="展开历史对话" aria-controls="historySidebar" aria-expanded="false">历史对话</fluent-button>
@@ -203,7 +204,7 @@ try{const m=localStorage.getItem('videolens.theme')||'system';const t=m==='dark'
 <script src="/assets/workbench/service.js" defer></script>
 <script src="/assets/workbench/keys.js" defer></script>
 <script src="/assets/workbench/quality.js?v=local-links-v1" defer></script>
-<script src="/assets/workbench/conversations.js?v=markdown-copy-1" defer></script>
+<script src="/assets/workbench/conversations.js?v=videolens-logo-1" defer></script>
 <script src="/assets/workbench/app.js?v=local-links-v1" defer></script>
 </body>
 </html>

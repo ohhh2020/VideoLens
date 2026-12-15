@@ -16,6 +16,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.analysis import packing
 from backend.analysis.policy import estimate_tokens
+from backend.jieba_compat import load_jieba
 
 
 def readonly(path):
@@ -60,7 +61,7 @@ def main():
     spec = importlib.util.spec_from_file_location('keyword_baseline', args.baseline)
     baseline = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(baseline)
-    import jieba
+    jieba = load_jieba()
     jieba.setLogLevel(40)
     started = time.perf_counter()
     jieba.initialize()

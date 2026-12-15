@@ -550,8 +550,9 @@ class BM25Index:
         if not self._jieba_checked:
             self._jieba_checked = True
             try:
-                import jieba  # noqa: PLC0415 - 可选依赖
+                from backend.jieba_compat import load_jieba
 
+                jieba = load_jieba()
                 jieba.setLogLevel(logging.WARNING)
                 self._jieba = jieba
             except Exception as exc:  # noqa: BLE001 - 缺依赖走字符兜底

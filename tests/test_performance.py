@@ -180,6 +180,15 @@ class PerformanceTests(unittest.TestCase):
         finally:
             logger.removeHandler(handler)
 
+    def test_log_timeout_setting_uses_normal_text_color(self):
+        record = logging.LogRecord(
+            "test", logging.INFO, "", 0,
+            "Whisper使用独立CUDA进程 pid=%s，无进展超时=%ss", (14632, 90.0), None,
+        )
+        colored = TaskFormatter("%(message)s", color=True).format(record)
+        self.assertIn("无进展超时=90.0s", colored)
+        self.assertNotIn(TaskFormatter.RED, colored)
+
     def test_log_highlights_only_status_words_and_preserves_shared_record(self):
         fmt = "[%(levelname)s][%(task)s] : %(message)s"
         record = logging.LogRecord(

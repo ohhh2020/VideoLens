@@ -4,6 +4,8 @@ import logging
 import math
 import re
 
+from backend.jieba_compat import load_jieba
+
 
 MODEL = 'tfidf-textrank-v1'
 LEGACY_MODEL = 'tfidf-v1'
@@ -24,7 +26,7 @@ ITERATIONS = 8
 
 def legacy_extract(documents, limit=24):
     """保留既有评分，实验关闭时不运行共现图或更改关键词取材。"""
-    import jieba
+    jieba = load_jieba()
     jieba.setLogLevel(logging.WARNING)
     tokenized = []
     for text in documents:
@@ -92,7 +94,7 @@ def extract(documents, limit=24):
     """关键词全部来自原文；仅供证据排序，不向报告增加未经证实的事实。"""
     if limit <= 0:
         return []
-    import jieba
+    jieba = load_jieba()
     jieba.setLogLevel(logging.WARNING)
     # 完全相同的 OCR/字幕只参与一次统计；原始证据与时间关联由打包层保留。
     unique = dict.fromkeys(re.sub(r'\s+', ' ', text).strip() for text in documents if text.strip())

@@ -8,7 +8,7 @@ VideoLens 是本机视频分析与问答工具。在对话工作台选择本地�
 
 可选的本地stdio MCP接入支持AstrBot / QQ：回复Bilibili原视频发送“视频分析”，回复同一视频继续追问，复用现有模型与后端。
 
-**QQ机器人接入：[AstrBot 详细部署与使用教程](功能介绍/AstrBot接入教程.md)**，包含Windows＋Git Bash安装、NapCat连接、MCP配置、插件安装、图片回复和故障排查。
+**QQ 机器人接入** · [AstrBot 详细部署与使用教程](功能介绍/AstrBot接入教程.md) · [获取知影插件](功能介绍/AstrBot接入教程.md#获取知影插件) · [插件源码](../integrations/astrbot_plugin_videolens/)
 
 ## 工作流程
 

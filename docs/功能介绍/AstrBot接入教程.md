@@ -2,7 +2,7 @@
 
 本教程面向 **Windows＋Git Bash＋Conda**。先让 VideoLens 网页正常分析视频，再安装 AstrBot、NapCat 和本仓库的插件，即可在 QQ 群回复 Bilibili 视频消息触发分析，并继续追问。
 
-已安装的用户可跳到[日常启动与关闭](#日常启动与关闭)和[更新插件](#更新插件)。功能概览和原有本机部署信息见[AstrBot 与 QQ 视频分析](AstrBot与QQ视频分析.md)。
+只想找插件？直接看[获取知影插件](#获取知影插件)。已经接入的用户可跳到[日常启动与关闭](#日常启动与关闭)和[更新插件](#更新插件)。功能概览见[AstrBot 与 QQ 视频分析](AstrBot与QQ视频分析.md)。
 
 ## 接入后的用法
 
@@ -57,6 +57,27 @@ D:/Project/NapCatQQ/               NapCat Windows Node 发行包
 - [NapCat 源码](https://github.com/NapNeko/NapCatQQ)、[v4.18.42 发布页](https://github.com/NapNeko/NapCatQQ/releases/tag/v4.18.42)、[官方文档](https://napneko.github.io/)。
 
 ## 三、先启动 VideoLens
+
+### 获取知影插件
+
+**知影视频分析随 [VideoLens 仓库](https://github.com/ohhh2020/VideoLens) 一起发布，无需另去 AstrBot 插件市场下载。** 已有完整项目时，直接检查下面两个路径。换电脑首次部署时，在 Git Bash 执行以下命令获取项目和插件。
+
+```bash
+mkdir -p /d/Project/vl
+git clone --branch main https://github.com/ohhh2020/VideoLens.git /d/Project/vl/VideoLens
+cd /d/Project/vl/VideoLens
+```
+
+也可以[下载 main 分支 ZIP](https://github.com/ohhh2020/VideoLens/archive/refs/heads/main.zip)，解压后将包含 `requirements.txt` 的目录放到 `D:/Project/vl/VideoLens/`。ZIP 方式更新时需重新下载源码，无法直接执行 `git pull`。
+
+| 项目根目录下的路径 | 用途 |
+| --- | --- |
+| [integrations/astrbot_plugin_videolens/](../../integrations/astrbot_plugin_videolens/) | [查看 GitHub 插件源码](https://github.com/ohhh2020/VideoLens/tree/main/integrations/astrbot_plugin_videolens)，包含入口 `main.py`、元数据 `metadata.yaml` 和配置定义 `_conf_schema.json` 等文件 |
+| [integrations/install_astrbot_plugin.py](../../integrations/install_astrbot_plugin.py) | 将同一版本的插件文件同步到 AstrBot，保留两个路径的相对位置 |
+
+插件只占仓库中的一个子目录，**不要在 AstrBot 插件管理器中直接安装整个 VideoLens 仓库**。若旧副本缺少上述文件，请先检查所在目录和分支，保留本地改动后再更新源码。
+
+### 启动并验证后端
 
 尚未安装时，先完成[快速上手](../快速上手.md)：安装 FFmpeg/FFprobe 并加入系统 PATH，创建 Python 3.13 Conda 环境，安装 `requirements.txt`，下载并验证三个必需模型。
 
@@ -208,7 +229,7 @@ cd /d/Project/NapCatQQ
 
 **只注册 MCP，不会自动获得“回复视频分析”的行为。** 知影插件负责引用解析、关键词门控和图片回复。
 
-在独立 Git Bash 窗口执行：
+先确认已[获取知影插件](#获取知影插件)。下方的 `--astrbot-root` 应指向同时包含 `main.py` 和 `astrbot/` 的 AstrBot 源码根目录，不能填 Conda 环境目录或 `data/plugins/`。在独立 Git Bash 窗口执行：
 
 ```bash
 cd /d/Project/vl/VideoLens
@@ -223,7 +244,27 @@ python integrations/install_astrbot_plugin.py --astrbot-root D:/Project/AstrBot 
 
 实际安装位置是 `D:/Project/AstrBot/data/plugins/astrbot_plugin_videolens/`。AstrBot 已运行时，在面板插件管理中刷新列表、启用或重载“知影视频分析”；否则正常启动 AstrBot。
 
-插件只位于仓库的子目录，不要在插件管理器里把 VideoLens 整个仓库当作插件安装。
+### 核对安装结果
+
+默认配置下，安装后执行 `--check` 应得到以下结果。
+
+```json
+{
+  "code_matches": true,
+  "different_files": [],
+  "image_output": true,
+  "self_test_enabled": false,
+  "needs_update": false
+}
+```
+
+- `code_matches` 为 `false` 时，查看 `different_files` 中缺失或内容不同的文件。先确认目标目录属于正在运行的 AstrBot 实例，再决定是否同步。
+- `needs_update` 为 `true` 也可能只是手动选择了文字输出或启用了自测前缀。若这是有意设置，保留即可。
+- `--check` 只检查磁盘上的文件和设置。若面板中找不到插件，请确认安装目录下直接有 `main.py` 和 `metadata.yaml`，刷新插件列表并查看 AstrBot 启动日志中的加载错误。群聊收发按[第九节](#九按顺序测试)验证。
+
+### 设置允许使用的群
+
+在 [AstrBot 面板](http://127.0.0.1:6185) 打开「插件管理 → 知影视频分析 → 配置」，在 `allowed_groups` 中每项填一个群号，保存并重载插件。**空列表允许所有群**，建议首次接入先限定一个测试群。更换群聊只需修改此处，并确保机器人已加入目标群。若 AstrBot 另设全局白名单，也要放行目标群。
 
 | 配置名 | 默认值 | 含义与建议 |
 | --- | --- | --- |
@@ -354,7 +395,7 @@ python integrations/install_astrbot_plugin.py --astrbot-root D:/Project/AstrBot 
 python integrations/install_astrbot_plugin.py --astrbot-root D:/Project/AstrBot
 ```
 
-再到 AstrBot 面板重载插件。`--check` 只比较源码哈希和输出模式，不改安装文件、不访问服务。同步脚本先备份旧插件与设置到：
+再到 AstrBot 面板重载插件。`--check` 只比较源码哈希、检查输出模式和自测前缀状态，不改安装文件、不访问服务。同步脚本先备份旧插件与设置到：
 
 ```text
 D:/Project/AstrBot/data/plugin_data/astrbot_plugin_videolens/source_backups/<时间>/

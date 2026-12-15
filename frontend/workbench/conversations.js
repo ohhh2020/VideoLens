@@ -8,7 +8,7 @@
   let draftHint="";
   const $=selector=>document.querySelector(selector);
   const escape=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const author=(title,assistant=true)=>'<div class="message-author">'+(assistant?'<img class="zhiying-avatar message-avatar" src="/assets/workbench/assets/zhiying-avatar.jpg" width="30" height="30" alt="" loading="lazy">':'')+'<span>'+escape(title)+'</span></div>';
+  const author=(title,assistant=true)=>'<div class="message-author">'+(assistant?'<img class="zhiying-avatar message-avatar" src="/assets/workbench/assets/videolens.svg" width="30" height="30" alt="" loading="lazy">':'')+'<span>'+escape(title)+'</span></div>';
   const uid=()=>scope.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const stamp=ms=>{const s=Math.floor((ms||0)/1000);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,"0")).join(":")};
   const detailed=()=>document.body.classList.contains("user-mode")===false;

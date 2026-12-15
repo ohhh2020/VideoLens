@@ -34,7 +34,7 @@ async function main(){
   w.eval(source("workbench/app.js")+"\nObject.assign(window,{applyReportMode,loadSettings,showDevices,loadLibrary,toast});");
   await new Promise(resolve=>setTimeout(resolve,50));
   const body=w.document.querySelector("#conversationFlow");
-  assert.ok(w.document.querySelector('.brand-avatar[src="/assets/workbench/assets/zhiying-avatar.jpg"]'));
+  assert.ok(w.document.querySelector('.brand-avatar[src="/assets/workbench/assets/videolens.svg"]'));
   assert.ok(body.querySelector('.assistant .message-avatar'),"视频报告展示知影头像");
   assert.deepEqual([...body.querySelectorAll("h2")].map(x=>x.textContent),["内容概览","关键结论"]);
   for(const hidden of ["v-private","切片","关键帧","向量","转写段数","转录来源","主要脉络","调试提示"])assert.ok(!body.textContent.includes(hidden),hidden);
